@@ -8,7 +8,20 @@ const totalLikes = (blogs) => {
   }, 0);
 };
 
+const favoriteBlog = (blogs) => {
+  let maxLikesBlog = null;
+
+  blogs.forEach((blog) => {
+    if (!maxLikesBlog || blog.likes > maxLikesBlog.likes) {
+      maxLikesBlog = blog;
+    }
+  });
+
+  return maxLikesBlog;
+};
+
 module.exports = {
   dummy,
   totalLikes,
+  favoriteBlog,
 };
