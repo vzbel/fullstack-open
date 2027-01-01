@@ -46,9 +46,43 @@ const mostBlogs = (blogs) => {
   return prolificAuthor;
 };
 
+// same as above but for likes
+const mostLikes = (blogs) => {
+  const authorLikes = _.reduce(
+    blogs,
+    (result, blog) => {
+      if (!result[blog.author]) {
+        result[blog.author] = 0;
+      }
+      result[blog.author] += blog.likes;
+      return result;
+    },
+    {},
+  );
+
+  // find the author with the most likes now that we have like count map
+  const popularAuthor = _.transform(
+    authorLikes,
+    (result, likes, author) => {
+      if (!result.author || likes > result.likes) {
+        _.set(result, "author", author);
+        _.set(result, "likes", likes);
+      }
+    },
+    { author: null, likes: 0 },
+  );
+
+  if (!popularAuthor.author) {
+    return null;
+  }
+
+  return popularAuthor;
+};
+
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
   mostBlogs,
+  mostLikes,
 };

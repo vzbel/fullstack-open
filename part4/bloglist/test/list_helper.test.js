@@ -215,3 +215,67 @@ describe("most blogs", () => {
     assert.deepStrictEqual(result, { author: "Michael Chan", blogs: 2 });
   });
 });
+
+describe("most likes", () => {
+  const listWithNoBlogs = [];
+  const listWithOneBlog = [
+    {
+      _id: "5a422bc61b54a676234d17fc",
+      title: "Real wars",
+      author: "Robert C. Martin",
+      url: "http://blog.cleancoder.com/uncle-bob/2016/05/01/TypeWars.html",
+      likes: 200,
+      __v: 0,
+    },
+  ];
+
+  const listWithMultipleBlogs = [
+    {
+      _id: "5a422a851b54a676234d17f7",
+      title: "React patterns",
+      author: "Michael Chan",
+      url: "https://reactpatterns.com/",
+      likes: 12,
+      __v: 0,
+    },
+    {
+      _id: "5a422aa71b54a676234d17f8",
+      title: "Go To Statement Considered Harmful",
+      author: "Michael Chan",
+      url: "http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html",
+      likes: 12,
+      __v: 0,
+    },
+    {
+      _id: "5a422b3a1b54a676234d17f9",
+      title: "Canonical string reduction",
+      author: "Edsger W. Dijkstra",
+      url: "http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html",
+      likes: 12,
+      __v: 0,
+    },
+    {
+      _id: "5a422b3a1b54a676234d17f9",
+      title: "Canonical string reduction",
+      author: "Edsger W. Dijkstra",
+      url: "http://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD808.html",
+      likes: 12,
+      __v: 0,
+    },
+  ];
+
+  test("of empty list is null", () => {
+    const result = listHelper.mostLikes(listWithNoBlogs);
+    assert.deepStrictEqual(result, null);
+  });
+
+  test("when list has only one blog it is that", () => {
+    const result = listHelper.mostLikes(listWithOneBlog);
+    assert.deepStrictEqual(result, { author: "Robert C. Martin", likes: 200 });
+  });
+
+  test("of a bigger list is found right", () => {
+    const result = listHelper.mostLikes(listWithMultipleBlogs);
+    assert.deepStrictEqual(result, { author: "Michael Chan", likes: 24 });
+  });
+});
